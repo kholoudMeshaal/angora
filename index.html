@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner|Assignment8</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./bootstrap-5.3.8-dist/css/bootstrap.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<!-- start navbar -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+  <div class="container-fluid col-12 col-md-8">
+     <a class="navbar-brand d-flex justify-content-between text-decoration-none" href="#">
+            <div class="fa-solid fa-utensils p-3 shadow rounded-circle bg-orange text-white me-2"></div>
+            <div>
+                <h2 class="fw-bold text-black mb-0 fs-5">What's For Dinner</h2>
+                <p class="text-muted fs-small mb-0">Your daily meal inspiration</p>
+            </div>
+        </a>
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse " id="navbarNav">
+      <ul class="navbar-nav ms-auto ">
+        <li class="nav-item mt-2">
+        <a href="#" class="btn me-1 fs-5 text-secondary  p-1 "><div class="change-orange"><i class="fa-solid fa-bookmark me-1 change-orange"></i><span class="d-inline-block  d-sm-none ">Saved Recipes</span></div></a>
+                </li>
+        <li class="nav-item mt-2">
+       <a href="#" class="btn me-1 fs-5 text-secondary p-1 " ><div class="change-orange"><i class="fa-solid fa-clock-rotate-left me-1 change-orange"></i><span class="d-inline-block  d-sm-none ">Recent</span></div></a>
+                </li>
+        <li class="nav-item mt-2">
+        <a href="#" class="btn me-1 fs-5 text-secondary p-1 icon-change "><div class="change-orange"><i class="fa-solid fa-gear me-1 change-orange"></i><span class="d-inline-block  d-sm-none ">Settings</span></div></a>
+                 </li>
+        <li class="nav-item ">
+
+         <a class="nav-link" href="#">
+           
+                    <img src="images/avatar-1 (1).jpg" class=" rounded-circle me-3 nav-avatar" alt="avatar" >
+                </li><span class="d-inline-block  d-sm-none change-orange">Profile</span>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- end navbar -->
+<!-- start main -->
+<main class="pt-3 pb-5 bg-Beige">
+
+    <section class=" col-11 col-md-8 mx-auto max-w-7xl">
+        <div class="card recipe-card max-w-7xl">
+            <div class="row g-0 ">
+                
+                <div class=" col-12  col-md-5 position-relative ">
+                    <img id="recipe-image" src="" class="img-fluid recipe-image-fit d-block d-md-none" alt="Recipe Image" >
+                    <img id="recipe-imageLG" src="" class="img-fluid recipe-image-fitLG d-none d-md-block" alt="Recipe Image" >
+
+
+
+                    
+                    <div class="position-absolute bg-white p-2 rounded-pill top-10 shadow-sm" >
+                        <i class="fa-solid fa-star text-warning me-1"></i> 
+                        <span id="recipe-rating" class="fw-bold me-1"></span> 
+                        <span id="recipe-reviews" class="text-muted small"></span>
+                    </div>
+                    
+                    <div class="position-absolute  time-stats-simple rounded-3 d-flex justify-content-around p-3 ">
+                        <div class="text-center">
+                            <i class="fa-solid fa-clock fs-4 text-warning"></i>
+                            <div class="small text-muted">Prep Time</div>
+                            <div id="stat-prep" class="fw-bold"></div>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa-solid fa-fire-burner fs-4 text-danger"></i>
+                            <div class="small text-muted">Cook Time</div>
+                            <div id="stat-cook" class="fw-bold"></div>
+                        </div>
+                        <div class="text-center">
+                            <i class="fa-solid fa-users fs-4 text-info"></i>
+                            <div class="small text-muted">Servings</div>
+                            <div id="stat-servings" class="fw-bold"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-7  overflow-y-scrolls max-w-7xl ">
+                    <div class="card-body p-4 p-lg-5">
+                        
+                        <div id="recipe-tags" class="mb-3 d-flex"></div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h2 id="recipe-title" class="card-title fw-bolder mb-0 fs-3"></h2>
+                            <div class="icon-actions">
+                                <button class=" border-0  rounded-2 me-2 bg-light-orange ">
+                                    <i class="fa-solid fa-bookmark p-2 text-danger"></i>
+                                </button>
+                                <button class=" border-0  rounded-2 me-2 bg-light-orange ">
+                                    <i class="fa-solid fa-share-nodes p-2 text-danger "></i>
+                                </button>
+                                  
+                            </div>
+                        </div>
+                        
+                        <p id="recipe-subtitle" class="text-muted mb-4 small"></p>
+                              <div id="recipe-alert-container" >
+                                   </div>
+
+                      <ul class="nav nav-tabs text-navTabs border-0 mb-3 d-flex border-bottom pb-2  " id="recipeTabs" role="tablist">
+                                <li class="nav-item me-2" >
+
+        <button class="nav-link nav-link-nowrap " id="ingredients-tab" data-bs-toggle="tab" data-bs-target="#ingredients-content" type="button" role="tab">
+            <i class="fa-solid fa-list-check me-1"></i>Ingredients
+        </button>
+    </li>
+    
+    <li class="nav-item me-1" >
+        <button class="nav-link nav-link-nowrap" id="instructions-tab" data-bs-toggle="tab" data-bs-target="#instructions-content" type="button" role="tab">
+            <i class="fa-solid fa-book-open-reader me-1"></i>Instructions
+        </button>
+    </li>
+    
+    <li class="nav-item me-1" >
+        <button class="nav-link nav-link-nowrap" id="nutrition-tab" data-bs-toggle="tab" data-bs-target="#nutrition-content" type="button" role="tab">
+            <i class="fa-solid fa-chart-pie me-1"></i>Nutrition
+        </button>
+    </li>
+    
+    <li class="nav-item" >
+        <button class="nav-link nav-link-nowrap" id="tips-tab" data-bs-toggle="tab" data-bs-target="#chefTips-content" type="button" role="tab">
+            <i class="fa-solid fa-lightbulb me-1"></i>Chef's Tips
+        </button>
+    </li>
+</ul>
+
+                        <div class="tab-content" id="recipeTabsContent ">
+                            
+                            <div class="tab-pane show active bg-light-orangeLi p-3 text-muted rounded-3" id="ingredients-content"  aria-labelledby="ingredients-tab">
+                                <ol id="ingredients-list" class=" list-group custom-numbered">
+                                </ol>
+                            </div>
+                            
+                            <div class="tab-pane fade p-3" id="instructions-content" aria-labelledby="instructions-tab"> 
+                                <ol id="instructions-list" class=" custom-Numbered">
+                               </ol>
+                            </div>
+                            
+                            <div class="tab-pane fade p-3" id="nutrition-content"  aria-labelledby="nutrition-tab"><p id="nutrition-text" class="text-secondary"></p></div>
+                            <div class="tab-pane fade p-3" id="chefTips-content"  aria-labelledby="tips-tab"><p id="chefTips-text" class="text-secondary"></p></div>
+                        </div>
+
+                        <div class="border-top pt-4 mt-4">
+                            <button id="change-recipe-btn" class="fw-bold bg-orangegrad text-white p-2 border-0 rounded-3" onclick="changeRecipe()">
+                               <i class="fa-solid fa-rotate-right me-1"></i> Try Another Recipe 
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+<!-- end main -->
+ <script src=".//bootstrap-5.3.8-dist/js/bootstrap.bundle.js"></script>  
+ <script src="./java/main.js"></script> 
+</body>
+</html>
